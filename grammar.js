@@ -182,10 +182,15 @@ module.exports = grammar({
     redirected_statement: $ => prec.dynamic(-1, prec.right(-1, choice(
       seq(
         field('body', $._statement),
-        field('redirect', choice(
-          repeat1(choice(
+        field('redirect', seq(
+          choice(
             $.file_redirect,
             $.heredoc_redirect,
+          ),
+          repeat(choice(
+            $.file_redirect,
+            $.heredoc_redirect,
+            $.herestring_redirect,
           )),
         )),
       ),
