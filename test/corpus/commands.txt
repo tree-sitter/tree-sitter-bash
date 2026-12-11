@@ -991,3 +991,63 @@ bin/ls /usr/bin
     (command_name
       (word))
     (word)))
+
+================================================================================
+Herestrings after file redirects
+================================================================================
+
+tee -a $c >/dev/null <<<"x $y"
+cat 2>&1 <<<x
+cat >f <<<x >g
+cat <<EOF >f <<<x
+body
+EOF
+
+---
+
+(program
+  (redirected_statement
+    (command
+      (command_name
+        (word))
+      (word)
+      (simple_expansion
+        (variable_name)))
+    (file_redirect
+      (word))
+    (herestring_redirect
+      (string
+        (string_content)
+        (simple_expansion
+          (variable_name)))))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (file_descriptor)
+      (number))
+    (herestring_redirect
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (word))
+    (herestring_redirect
+      (word))
+    (file_redirect
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (heredoc_redirect
+      (heredoc_start)
+      (file_redirect
+        (word))
+      (herestring_redirect
+        (word))
+      (heredoc_body)
+      (heredoc_end))))
