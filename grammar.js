@@ -1095,8 +1095,10 @@ module.exports = grammar({
       $.extglob_pattern,
       seq(
         $.extglob_pattern,
-        choice($.string, $.expansion, $.command_substitution),
-        optional($.extglob_pattern),
+        repeat1(seq(
+          choice($.string, $.expansion, $.command_substitution),
+          optional($.extglob_pattern),
+        )),
       ),
     ),
 
