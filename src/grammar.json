@@ -5256,6 +5256,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "simple_expansion"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "command_substitution"
                 }
               ]

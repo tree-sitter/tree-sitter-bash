@@ -1748,3 +1748,29 @@ echo {0..2}{1..2}
       (brace_expression
         (number)
         (number)))))
+
+================================================================================
+Base-prefixed numbers with a variable
+================================================================================
+
+h=ff; x=$((16#$h))
+echo 16#$h
+
+---
+
+(program
+  (variable_assignment
+    (variable_name)
+    (word))
+  (variable_assignment
+    (variable_name)
+    (arithmetic_expansion
+      (number
+        (simple_expansion
+          (variable_name)))))
+  (command
+    (command_name
+      (word))
+    (number
+      (simple_expansion
+        (variable_name)))))
