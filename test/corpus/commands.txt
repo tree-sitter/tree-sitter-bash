@@ -991,3 +991,69 @@ bin/ls /usr/bin
     (command_name
       (word))
     (word)))
+
+================================================================================
+Assignment followed by a redirect
+================================================================================
+
+Y+=" b" 2>/dev/null
+Y=a >f
+
+---
+
+(program
+  (redirected_statement
+    (variable_assignment
+      (variable_name)
+      (string
+        (string_content)))
+    (file_redirect
+      (file_descriptor)
+      (word)))
+  (redirected_statement
+    (variable_assignment
+      (variable_name)
+      (word))
+    (file_redirect
+      (word))))
+
+================================================================================
+Assignment with a redirect in a list
+================================================================================
+
+Y="a" && Y+=" b" 2>/dev/null
+
+---
+
+(program
+  (list
+    (variable_assignment
+      (variable_name)
+      (string
+        (string_content)))
+    (redirected_statement
+      (variable_assignment
+        (variable_name)
+        (string
+          (string_content)))
+      (file_redirect
+        (file_descriptor)
+        (word)))))
+
+================================================================================
+Assignment with a redirect before a command name
+================================================================================
+
+A=1 >f cmd
+
+---
+
+(program
+  (command
+    (variable_assignment
+      (variable_name)
+      (number))
+    (file_redirect
+      (word))
+    (command_name
+      (word))))
