@@ -52,6 +52,7 @@ module.exports = grammar({
     [$.redirected_statement, $.command_substitution],
     [$.function_definition, $.command_name],
     [$.pipeline],
+    [$.redirected_statement, $.list, $.command],
   ],
 
   inline: $ => [
@@ -193,6 +194,24 @@ module.exports = grammar({
         field('body', choice($.if_statement, $.while_statement)),
         $.herestring_redirect,
       ),
+      // A lone assignment followed by redirects, e.g. `x+=y 2>/dev/null`. The
+      // higher precedence makes this win over reducing the assignment into
+      // `command`, which would then lack its required name.
+      prec(1, seq(
+        field('body', $.variable_assignment),
+        field('redirect', seq(
+          choice(
+            $.file_redirect,
+            $.heredoc_redirect,
+            $.herestring_redirect,
+          ),
+          repeat(choice(
+            $.file_redirect,
+            $.heredoc_redirect,
+            $.herestring_redirect,
+          )),
+        )),
+      )),
       field('redirect', repeat1($._redirect)),
       $.herestring_redirect,
     ))),
