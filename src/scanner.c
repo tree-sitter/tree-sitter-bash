@@ -725,6 +725,13 @@ regex:
                         lexer->mark_end(lexer);
                     }
                 }
+                // Outside `${...}`, an unnested newline ends the command, so a plain
+                // regex (e.g. after a bare `==` argument) must not run on to a later closer.
+                if (lexer->lookahead == '\n' && valid_symbols[REGEX] && !valid_symbols[CLOSING_BRACE] &&
+                    !state.in_single_quote && state.paren_depth == 0 && state.bracket_depth == 0 &&
+                    state.brace_depth == 0) {
+                    return false;
+                }
                 switch (lexer->lookahead) {
                     case '\\':
                         state.last_was_escape = true;
