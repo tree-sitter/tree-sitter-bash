@@ -991,3 +991,52 @@ bin/ls /usr/bin
     (command_name
       (word))
     (word)))
+
+===============================
+Redirection descriptors starting with zero
+===============================
+
+cat 0<input
+cat 0 <input
+cat 0<&3
+echo x 05>output
+echo "$0"
+
+---
+
+(program
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (file_descriptor)
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word))
+      (number))
+    (file_redirect
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (file_descriptor)
+      (number)))
+  (redirected_statement
+    (command
+      (command_name
+        (word))
+      (word))
+    (file_redirect
+      (file_descriptor)
+      (word)))
+  (command
+    (command_name
+      (word))
+    (string
+      (simple_expansion
+        (variable_name)))))
